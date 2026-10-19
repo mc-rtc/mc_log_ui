@@ -19,6 +19,7 @@
               buildPythonPackage,
               python,
               setuptools,
+              build,
               pyqt5,
               numpy,
               matplotlib,
@@ -35,7 +36,10 @@
 
               src = ./.;
 
-              build-system = [ setuptools ];
+              build-system = [
+                setuptools
+                build
+              ];
               propagatedBuildInputs = [
                 pyqt5
                 numpy
