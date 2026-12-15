@@ -34,9 +34,12 @@ from .mc_log_types import (
 from .mc_log_utils import InitDialogWithOkCancel
 
 try:
-    import mc_rbdyn
+    from mc_rtc import mc_rbdyn
 except ImportError:
-    mc_rbdyn = None
+    try:
+        import mc_rbdyn
+    except ImportError:
+        mc_rbdyn = None
 
 
 def safe_float(v):
@@ -402,7 +405,7 @@ class MCLogJointDialog(QtWidgets.QDialog):
         row = 0
         col = 0
         if rm is not None:
-            for i, j in enumerate(rm.ref_joint_order()):
+            for i, j in enumerate(rm.ref_joint_order):
                 cBox = QtWidgets.QCheckBox(j, self)
                 cBox.stateChanged.connect(partial(self.checkboxChanged, j))
                 grid.addWidget(cBox, row, col)
@@ -718,7 +721,7 @@ class DumpSeqPlayDialog(QtWidgets.QDialog):
             if overwrite == QtWidgets.QMessageBox.No:
                 return
         with open(fout, "w") as fd:
-            rjo_range = range(len(rm.ref_joint_order()))
+            rjo_range = range(len(rm.ref_joint_order))
             i_range = range(len(data["t"]))
             t = 0
             for i in i_range:
@@ -1174,7 +1177,7 @@ class MCLogUI(QtWidgets.QMainWindow):
                     if any(key.startswith(x) for x in self.jointKeyPrefixes):
                         try:
                             prefix, separator, jName = key.rpartition("_")
-                            rjo = self.rm.ref_joint_order()
+                            rjo = self.rm.ref_joint_order
                             if jName in rjo:
                                 jIndex = rjo.index(jName)
                                 return prefix + separator + str(jIndex)
