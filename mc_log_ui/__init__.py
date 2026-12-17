@@ -10,6 +10,7 @@ from .mc_log_types import (
     UserPlot,
 )
 from .icon import get_icon
+from .__main__ import run
 
 __all__ = [
     "MCLogUI",
@@ -18,6 +19,7 @@ __all__ = [
     "load_UserPlots",
     "MCLogTab",
     "get_icon",
+    "run",
     "PlotSide",
     "PlotType",
     "LineStyle",
