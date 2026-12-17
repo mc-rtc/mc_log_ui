@@ -5,6 +5,7 @@ from PyQt5 import QtGui, QtWidgets
 from .mc_log_ui import MCLogUI
 from .icon import get_icon
 
+import gc
 import signal
 import sys
 
@@ -22,9 +23,15 @@ def run(*file_paths):
     def sigint_handler(*args):
         gui.close()
 
+    previous_sigint_handler = signal.getsignal(signal.SIGINT)
     signal.signal(signal.SIGINT, sigint_handler)
-
-    return app.exec_()
+    try:
+        return app.exec_()
+    finally:
+        signal.signal(signal.SIGINT, previous_sigint_handler)
+        gui = None
+        # Release Qt/Python reference cycles before nanobind shuts down.
+        gc.collect()
 
 
 def main():
